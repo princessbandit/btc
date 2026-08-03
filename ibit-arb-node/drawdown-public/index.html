@@ -27,7 +27,7 @@
         .header .status-badge { padding:4px 12px; border-radius:12px; font-size:12px; font-weight:bold; background:rgba(79,154,110,0.15); color:#4F9A6E; border:1px solid rgba(79,154,110,0.5); }
         .header #lastUpdated { font-size:0.7rem; color:var(--caption); }
         @media(max-width:800px){ .header{padding:16px;flex-direction:column;gap:12px} .header .header-controls{position:static;transform:none;align-items:center} .header .header-logo{position:static;transform:none;height:44px} }
-        .footer { padding:20px 24px; text-align:center; color:var(--caption); font-size:0.8rem; }
+        .footer { padding:20px 24px; text-align:center; color:var(--caption); font-size:12px; }
         .footer span { margin:0 10px; }
         .content { padding: 24px; }
         h1 {
@@ -36,7 +36,7 @@
             font-weight: 700;
             color:var(--muted);
         }
-        .subtitle { color:var(--muted); font-size:0.8rem; margin-bottom:24px; }
+        .subtitle { color:var(--muted); font-size:13px; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; margin-bottom:24px; }
         .header .subtitle { margin-bottom:0; }
         .cards {
             display: grid;
@@ -68,8 +68,8 @@
             padding: 20px;
         }
         .chart-box h2 { font-size:12px; margin-bottom:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; }
-        .loading { color:var(--muted); font-size:0.9rem; text-align:center; padding:40px; }
-        .error { color: #B8555F; font-size: 0.9rem; text-align: center; padding: 20px; }
+        .loading { color:var(--muted); font-size:12px; text-align:center; padding:40px; }
+        .error { color: #B8555F; font-size: 12px; text-align: center; padding: 20px; }
         .refresh-btn {
             background:var(--strong);
             border:1px solid var(--border);
@@ -96,7 +96,9 @@
 <body>
 
 <div class="header">
-    <img class="header-logo" src="/openexa-logo.png" alt="OpenEXA logo">
+    <a href="https://openexa.com" target="_blank" rel="noopener noreferrer">
+        <img class="header-logo" src="/openexa-logo.png" alt="OpenEXA logo">
+    </a>
     <div>
         <h1 style="margin-bottom:2px">BTC Max Drawdown Dashboard</h1>
         <p class="subtitle">Live 5-minute maximum drawdown analysis via Kraken — Low Volatility Bull Trend regime</p>
@@ -130,7 +132,7 @@
 <!-- Historical comparison table -->
 <div class="chart-box" style="margin-top:24px">
     <h2 style="margin-bottom:16px">Historical Drawdown Reference Table</h2>
-    <table id="historyTable" style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+    <table id="historyTable" style="width:100%;border-collapse:collapse;font-size:12px;">
         <thead>
             <tr style="color:#8b949e;text-align:left;border-bottom:1px solid #30363d">
                 <th style="padding:8px">Event</th>
@@ -148,8 +150,8 @@
 <!-- Closing window table 3:55 - 4:00 PM ET -->
 <div class="chart-box" style="margin-top:24px">
     <h2 style="margin-bottom:4px">Market Close Window — 3:55 PM – 4:00 PM ET (NAV Strike)</h2>
-    <p style="color:#8b949e;font-size:0.8rem;margin-bottom:16px">Low Vol Bull drawdowns during the final 5 minutes of NYSE trading. NAV is struck at 4:00 PM ET.</p>
-    <table id="closingTable" style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+    <p style="color:#8b949e;font-size:12px;margin-bottom:16px">Low Vol Bull drawdowns during the final 5 minutes of NYSE trading. NAV is struck at 4:00 PM ET.</p>
+    <table id="closingTable" style="width:100%;border-collapse:collapse;font-size:12px;">
         <thead>
             <tr style="color:#8b949e;text-align:left;border-bottom:1px solid #30363d">
                 <th style="padding:8px">Time (ET)</th>
@@ -239,7 +241,7 @@ function buildHistoryTable(livePct, liveClosingPct) {
             <td><span class="tag ${tagClass(lv)}">${lv.toFixed(2)}%</span></td>
             <td>${cwCell}</td>
             <td style="color:#4F9A6E">&#x2193;${reduction}% lower</td>
-            <td style="color:#8b949e;font-size:0.8rem">${historicalData.notes[i]}</td>
+            <td style="color:#8b949e;font-size:12px">${historicalData.notes[i]}</td>
         </tr>`;
     }).join('');
 }
@@ -260,6 +262,9 @@ function severityLabel(pct) {
     if (pct < 3) return '🟡 Moderate';
     return '🔴 Severe';
 }
+
+Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+Chart.defaults.font.size = 12;
 
 async function loadData() {
     document.getElementById('lastUpdated').innerText = 'Fetching data...';
